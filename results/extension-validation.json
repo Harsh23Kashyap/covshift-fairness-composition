@@ -1,0 +1,154 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/rows.jsonl": "c08895ef19cbf04680849ecbfef6ab637882200d26fe2a719e2d6e34f4d3f44e",
+  "results/extension/progress.jsonl": "cde74e993fc6bb34589e9f02ec376eeb459c76ac2f8b7ee4d355d4957149e5d4",
+  "results/extension/analysis.json": "da855b98c585c6795f3ed2b6ff3371912c160aae830f3f5c22ca995de5e74dbc",
+  "results/extension-secondary.json": "9ff7a46c78945a4f00810799f49e855b58274fa849932e97d237b920146c3895",
+  "results/freeze.json": "a82c23f352195f85d2ba97c55e9b5d0134c32f43a857136ccb08b4089afa351e",
+  "PROTOCOL.md": "d868eb4d06026bdf8141ce386d0bfe631fd35745c7b3412bdc0e90a3cb7b8bd8"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count 40 seeds x 10 gammas x 2 methods = 800",
+   "ok": true,
+   "detail": "800 rows"
+  },
+  {
+   "name": "seed set is exactly 100 to 139",
+   "ok": true,
+   "detail": "40 distinct seeds"
+  },
+  {
+   "name": "gamma grid is linspace(0, 15, 10)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate (seed, gamma, method)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rows in producer order (seed, gamma, method)",
+   "ok": true,
+   "detail": "0 of 800 positions differ"
+  },
+  {
+   "name": "all metrics in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity G/2 <= V <= G on every row",
+   "ok": true,
+   "detail": "0 of 800 rows violate"
+  },
+  {
+   "name": "share_disadv equal across methods per (seed, gamma)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "analysis.json pairwise_eo_gap matches recomputation",
+   "ok": true,
+   "detail": "recomputed mean 0.022871, reported 0.022871"
+  },
+  {
+   "name": "analysis.json max_eo_violation matches recomputation",
+   "ok": true,
+   "detail": "recomputed mean 0.138475, reported 0.138475"
+  },
+  {
+   "name": "verdict matches decision rule",
+   "ok": true,
+   "detail": "recomputed 'inconclusive'"
+  },
+  {
+   "name": "mechanism check at gamma 15 under 1e-9 and equal to reported",
+   "ok": true,
+   "detail": "max error 1.11e-16"
+  },
+  {
+   "name": "secondary paired changes (2 methods x 2 metrics) match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl lists seeds 100 to 139 once each",
+   "ok": true,
+   "detail": "40 entries"
+  },
+  {
+   "name": "sealed file hashes unchanged",
+   "ok": true,
+   "detail": "7 of 7 match"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 0 and 2",
+   "rejected": true,
+   "failed_checks": [
+    "rows in producer order (seed, gamma, method)"
+   ]
+  },
+  {
+   "name": "score change: +0.05 on one causalda gamma 15 gap",
+   "rejected": true,
+   "failed_checks": [
+    "analysis.json pairwise_eo_gap matches recomputation",
+    "secondary paired changes (2 methods x 2 metrics) match"
+   ]
+  },
+  {
+   "name": "membership change: seed 139 replaced by development seed 1000",
+   "rejected": true,
+   "failed_checks": [
+    "seed set is exactly 100 to 139",
+    "rows in producer order (seed, gamma, method)",
+    "analysis.json pairwise_eo_gap matches recomputation",
+    "analysis.json max_eo_violation matches recomputation",
+    "secondary paired changes (2 methods x 2 metrics) match"
+   ]
+  },
+  {
+   "name": "label flip: swap method labels on one seed at gamma 15",
+   "rejected": true,
+   "failed_checks": [
+    "rows in producer order (seed, gamma, method)",
+    "analysis.json pairwise_eo_gap matches recomputation",
+    "analysis.json max_eo_violation matches recomputation",
+    "secondary paired changes (2 methods x 2 metrics) match"
+   ]
+  },
+  {
+   "name": "membership change: drop last two rows",
+   "rejected": true,
+   "failed_checks": [
+    "row count 40 seeds x 10 gammas x 2 methods = 800",
+    "rows in producer order (seed, gamma, method)",
+    "analysis.json pairwise_eo_gap matches recomputation",
+    "analysis.json max_eo_violation matches recomputation",
+    "secondary paired changes (2 methods x 2 metrics) match"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.022870910214991207,
+  "primary_ci90": [
+   0.006960452594450106,
+   0.03878136783553231
+  ],
+  "primary_sd": 0.06117661033430941,
+  "delta_v_mean": 0.13847492664612632,
+  "delta_v_ci90": [
+   0.12213768181258243,
+   0.15481217147967022
+  ],
+  "verdict": "inconclusive",
+  "mechanism_max_abs_error": 1.1102230246251565e-16,
+  "n_rows": 800
+ }
+}

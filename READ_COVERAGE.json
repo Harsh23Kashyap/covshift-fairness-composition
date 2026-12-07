@@ -1,0 +1,62 @@
+{
+  "paper": {
+    "title": "Fairness Violations and Mitigation under Covariate Shift",
+    "version": "arXiv 1911.00677v2 (FAccT 2021, DOI 10.1145/3442188.3445865)",
+    "url": "https://arxiv.org/abs/1911.00677v2",
+    "pdf_sha256": "c7f2eff9e2dcf554180a59197d4d30262237d7657ab55bc2f47c34309d27a42b"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related work",
+    "3 Problem setup (3.1 Fair classifier, 3.2 Illustrative example)",
+    "4 Joint causal inference and domain adaptation",
+    "5 Fair domain adaptation (5.1 to 5.5, Algorithm 1)",
+    "6 Experiments (6.1 Baselines, 6.2 Synthetic data example, 6.3 Additional synthetic results)",
+    "6.4 Case study: AKI (read for context; not reproduced)",
+    "7 Limitations and discussion",
+    "8 Conclusion and future work",
+    "Appendix G Experiment setup (synthetic SEM, OTDA details)",
+    "Appendix H Comparison with anchor regression",
+    "Appendix I.1 to I.4 (AKI data, Table 1, Table 2 hyperparameters, implementation details)"
+  ],
+  "pages_total": 18,
+  "pages_read": 13,
+  "pages_skimmed": 5,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 17],
+  "pages_skimmed_list": [11, 12, 13, 14, 18],
+  "figures_total": 9,
+  "figures_inspected": [
+    "Figure 1 (a) causal graph, (b) accuracy vs shift, (c) fairness violation vs shift: read from text extraction of page 4",
+    "Figure 3 (a) SEM, (b) gamma = 15 scatter, (c) gamma = 1.67 scatter: inspected as a rendered image of page 7",
+    "Figure 5 (a) to (f) accuracy, AUROC, fairness violation vs shift for EO and DP: inspected as a rendered image of page 10",
+    "Figure 8 anchor regression comparison: read from text extraction of page 16",
+    "Table 1 AKI results and Table 2 hyperparameters: read from text extraction of page 17"
+  ],
+  "code": {
+    "repo": "https://github.com/ChunaraLab/fair_domain_adaptation",
+    "commit": "0fc9d476ce763d209ce91565206121bc407fd192",
+    "license": "none (no LICENSE file; kept in private/upstream, mechanism to be reimplemented)",
+    "files_read": [
+      {"path": "Code_Synth_Exp.ipynb cell 2 (imports)", "lines": 20},
+      {"path": "Code_Synth_Exp.ipynb cell 4 (data generator gen_synth_shift_data, load_synth)", "lines": 80},
+      {"path": "Code_Synth_Exp.ipynb cell 13 (main experiment settings)", "lines": 25},
+      {"path": "Code_Synth_Exp.ipynb cell 8 (standard_classifier, fair_classifier, experiment_shift; read in part)", "lines": 345},
+      {"path": "Code_Synth_Exp.ipynb cell 6 (fairness metrics; header only)", "lines": 44},
+      {"path": "README.md", "lines": 1}
+    ]
+  },
+  "excluded": [
+    {"path": "Section 6.4 and Appendix I AKI experiment", "reason": "needs MIMIC-III, which requires credentialed access and a data-use agreement"},
+    {"path": "Code_Synth_Exp.ipynb cells 10, 11, 15 to 23 (plotting and pickle reading)", "reason": "not on the reproduced code path; cell 11 loads pickles, which are never loaded here"},
+    {"path": "Appendices A to F proofs and examples (pages 12 to 15)", "reason": "skimmed; no claim is made from them"}
+  ],
+  "open_questions": [
+    "The notebook samples A and Y in {-1, +1} via 2*Bernoulli-1 and maps Y back to {0, 1}; A stays in {-1, +1}. The paper writes A, Y in {0, 1}. Does the coding of A change any reported number?",
+    "Noise scales differ: the paper gives u1, u2, u3 ~ N(0, 0.8^2) and R ~ N(0, 1) + lambda2*A + u2; the notebook uses scale_e = 0.64 as the standard deviation and R noise with standard deviation 1 + 0.64.",
+    "The T shift: the paper writes N(0, gamma*lambda8*C) plus u4 ~ N(0, 1); the notebook draws one normal with standard deviation 1.0 + gamma*0.2*C. Which parameterization produced Figures 3 and 5?",
+    "The notebook defaults to R = 10 runs and gamma_tar in {1, 5, 10}; the paper reports 50 runs and gamma in [0, 15]. Which grid gives gamma = 1.67 in Figure 3c (np.linspace(0, 15, 10) gives 1.667)?",
+    "The notebook passes the full {A, R, T} matrix including A as a feature and as the sensitive feature; confirm CausalDA drops only T."
+  ]
+}

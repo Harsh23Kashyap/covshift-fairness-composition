@@ -1,0 +1,105 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "covshift-fairness-viewer"
+ ],
+ "steps": [
+  {
+   "name": "choose seed 117",
+   "actions": [
+    {
+     "select": [
+      "#seed",
+      "117"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "Seed 117, CausalDA"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare with Standard",
+   "actions": [
+    {
+     "click": "[data-method=standard]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "Seed 117, Standard"
+     ]
+    },
+    {
+     "count": [
+      "#compare dt",
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the saved example",
+   "actions": [
+    {
+     "click": "#open-example"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "Seed 100"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open reproduction",
+   "actions": [
+    {
+     "click": "details summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "details[open] .claim"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 6
+}

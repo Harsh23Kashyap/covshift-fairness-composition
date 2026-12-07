@@ -1,0 +1,31 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/.venv, uv.lock), python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONHASHSEED=0, no new environment build",
+ "commands": [
+  "./scripts/rerun_clean.py"
+ ],
+ "compared": [
+  "results/extension/rows.jsonl[*].seed",
+  "results/extension/rows.jsonl[*].gamma",
+  "results/extension/rows.jsonl[*].method",
+  "results/extension/rows.jsonl[*].acc",
+  "results/extension/rows.jsonl[*].max_eo_violation",
+  "results/extension/rows.jsonl[*].pairwise_eo_gap",
+  "results/extension/rows.jsonl[*].predicted_violation",
+  "results/extension/rows.jsonl[*].share_disadv"
+ ],
+ "excluded_fields": [
+  "timings (none recorded in rows)"
+ ],
+ "tolerances": {
+  "acc": 1e-09,
+  "max_eo_violation": 1e-09,
+  "pairwise_eo_gap": 1e-09,
+  "predicted_violation": 1e-09,
+  "share_disadv": 1e-09
+ },
+ "rows_compared": 800,
+ "byte_identical": true,
+ "matched": true,
+ "differences": []
+}
