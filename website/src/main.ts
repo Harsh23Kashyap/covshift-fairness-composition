@@ -61,7 +61,8 @@ function render(data: SiteData): void {
 
   app.innerHTML = `
   <header class="hero">
-    <h1>When a simulated flu clinic's patient mix shifts, does CausalDA treat the two groups differently, or does only the mix change?</h1>
+    <h1>Patient mix in a simulated clinic</h1>
+<details class="study-question"><summary>Read the full question</summary><p>When a simulated flu clinic's patient mix shifts, does CausalDA treat the two groups differently, or does only the mix change?</p></details>
     <div class="stack-grid">
       <div>
         <h2>What the paper showed</h2>
